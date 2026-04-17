@@ -33,7 +33,7 @@ class AuthService:
         if user is None:
             raise AuthenticationError(detail="Invalid email or password")
 
-        if not verify_password(password, user.hashed_password):
+        if not verify_password(password, user.password_hash):
             raise AuthenticationError(detail="Invalid email or password")
 
         if not user.is_active:
@@ -72,8 +72,8 @@ class AuthService:
 
         user = User(
             email=email,
-            hashed_password=hash_password(password),
-            full_name=full_name,
+            password_hash=hash_password(password),
+            name=full_name,
             role=role,
             created_by=created_by,
         )

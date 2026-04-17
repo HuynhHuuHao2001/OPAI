@@ -5,10 +5,10 @@ app:
   host: "0.0.0.0"
   port: 8000
   debug: false
-  secret_key: "${SECRET_KEY}"
+  secret_key: "your-secret-key-min-256-bits"
 
 database:
-  url: "postgresql+asyncpg://user:pass@localhost:5432/opia"
+  url: "postgresql+asyncpg://opia:opia_password@localhost:5432/opia"
   pool_size: 10
   max_overflow: 20
 
@@ -49,7 +49,8 @@ rag:
     max_tokens: 2048
 
 auth:
-  jwt_secret: "${JWT_SECRET}"
+#  jwt_secret: "${JWT_SECRET}"
+  jwt_secret: "your-jwt-secret-min-256-bits"
   jwt_algorithm: "HS256"
   access_token_expire_minutes: 1440
   refresh_token_expire_days: 7

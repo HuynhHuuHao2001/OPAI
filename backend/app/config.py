@@ -169,7 +169,10 @@ class Settings(BaseSettings):
 def load_config_from_yaml(config_path: str | None = None) -> dict:
     """Load configuration from YAML file."""
     if config_path is None:
-        config_path = Path(__file__).parent.parent.parent.parent / "config.yaml"
+        # config.yaml is at project root: C:/OPAI/config.yaml
+        # __file__ is C:/OPAI/backend/app/config.py
+        # parent.parent = C:/OPAI/backend -> parent.parent.parent = C:/OPAI
+        config_path = Path(__file__).parent.parent.parent / "config.yaml"
     else:
         config_path = Path(config_path)
 
