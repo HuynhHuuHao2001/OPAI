@@ -1,0 +1,66 @@
+# OPIA Configuration
+app:
+  name: "OPIA"
+  version: "1.0.0"
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+  secret_key: "${SECRET_KEY}"
+
+database:
+  url: "postgresql+asyncpg://user:pass@localhost:5432/opia"
+  pool_size: 10
+  max_overflow: 20
+
+chromadb:
+  persist_directory: "./storage/chromadb"
+  collection_name: "documents"
+
+storage:
+  provider: "local"
+  local:
+    documents_path: "./storage/documents"
+  s3:
+    bucket: "opia-documents"
+    region: "ap-northeast-1"
+
+rag:
+  embedding_model:
+    provider: "cohere"
+    model: "embed-multilingual-v3"
+    dimension: 1024
+    api_key: "${COHERE_API_KEY}"
+    local_path: "./models/multilingual-e5-small"
+  chunking:
+    chunk_size: 512
+    chunk_overlap: 64
+  retrieval:
+    hybrid_search: true
+    rrf_k: 60
+    top_k: 10
+    final_k: 5
+    similarity_threshold: 0.7
+  generation:
+    provider: "openai"
+    model: "gpt-4o-mini"
+    api_key: "${OPENAI_API_KEY}"
+    api_base: "https://api.openai.com/v1"
+    temperature: 0.3
+    max_tokens: 2048
+
+auth:
+  jwt_secret: "${JWT_SECRET}"
+  jwt_algorithm: "HS256"
+  access_token_expire_minutes: 1440
+  refresh_token_expire_days: 7
+  password_bcrypt_rounds: 12
+
+i18n:
+  default_locale: "en"
+  supported_locales:
+    - "en"
+    - "ja"
+
+logging:
+  level: "INFO"
+  format: "json"

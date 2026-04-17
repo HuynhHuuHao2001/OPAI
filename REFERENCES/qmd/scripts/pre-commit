@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# pre-commit hook: scan staged files for accidentally-included API keys.
+#
+# Delegates to scripts/scan-secrets.sh which defines the pattern list and
+# allowlist. Non-zero exit blocks the commit.
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+SCANNER="$REPO_ROOT/scripts/scan-secrets.sh"
+
+if [[ ! -x "$SCANNER" ]]; then
+  # Scanner missing — don't block the commit, but tell the user.
+  echo >&2 "Warning: $SCANNER not found or not executable, skipping secret scan."
+  exit 0
+fi
+
+"$SCANNER"
